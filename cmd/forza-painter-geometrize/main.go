@@ -20,13 +20,13 @@ func main() {
 	backend := flag.String("backend", "opencl", "GPU backend: opencl (default) or vulkan")
 	resumePath := flag.String("resume", "", "Resume from a saved geometry checkpoint JSON")
 	flag.Parse()
-	applyTrailingOptions(flag.Args()[1:], settingsPath, profile, outputPath, previewPath, seed, backend, resumePath)
 
 	if flag.NArg() < 1 {
 		fmt.Println("Usage: forza-painter-geometrize [--backend opencl|vulkan] [--settings path.ini|--profile name] [--output path] [--preview path] [--seed n] [--resume checkpoint.json] <image-path>")
 		os.Exit(1)
 	}
 
+	applyTrailingOptions(flag.Args()[1:], settingsPath, profile, outputPath, previewPath, seed, backend, resumePath)
 	imagePath := flag.Arg(0)
 	absRoot, _ := os.Getwd()
 
